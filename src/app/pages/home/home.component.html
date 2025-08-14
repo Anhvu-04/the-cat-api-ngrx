@@ -1,0 +1,24 @@
+<div class="container">
+  @if (isLoadingHome$ | async){
+    <mat-spinner></mat-spinner>
+  } @else {
+    @for (item of (this.catList$ | async); track $index) {
+      <mat-card class="example-card" appearance="outlined" (click)="navigateToDetail(item.id)">
+        <mat-card-header>
+          <div mat-card-avatar class="example-header-image"></div>
+          <mat-card-title>{{item.id}}</mat-card-title>
+        </mat-card-header>
+        <img mat-card-image src="{{item.url}}" alt="">
+        <mat-card-content>
+          <p>
+            width: {{item.width}}
+          </p>
+          <p>
+            height: {{item.height}}
+          </p>
+        </mat-card-content>
+      </mat-card>
+    }
+  }
+</div>
+
